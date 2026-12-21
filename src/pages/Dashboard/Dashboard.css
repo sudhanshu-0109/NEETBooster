@@ -1,0 +1,353 @@
+/* Clean, airy reference-matched Dashboard layout */
+
+.dash-wrap {
+  max-inline-size: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-6) var(--space-6) var(--space-10);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+@media (max-width: 767px) {
+  .dash-wrap {
+    padding: var(--space-4) var(--space-4) calc(5.5rem + env(safe-area-inset-bottom, 0px));
+    gap: var(--space-5);
+  }
+}
+
+/* Row 1: 3 crisp, spacious subject cards */
+.course-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 860px) {
+  .course-row { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+
+.course-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.course-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.course-card-top {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.course-thumb {
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.course-thumb-phy { background: linear-gradient(135deg, #21459e 0%, #3a67d6 100%); }
+.course-thumb-chem { background: linear-gradient(135deg, #bf3d34 0%, #de5a4d 100%); }
+.course-thumb-bio { background: linear-gradient(135deg, #0d3a46 0%, #1c6d70 100%); }
+
+.course-title {
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.course-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-block-start: 0.1rem;
+}
+
+.course-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-start: 0.7rem;
+  border-block-start: 1px solid var(--hairline);
+  font-size: 0.78rem;
+  color: var(--ink-secondary);
+}
+
+/* Main asymmetric grid */
+.dash-main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(276px, 0.95fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 1040px) {
+  .dash-main-grid { grid-template-columns: 1fr; }
+}
+
+.dash-left-col,
+.dash-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  min-inline-size: 0;
+}
+
+.dash-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 1.35rem 1.4rem;
+}
+
+/* Lower left 2-col split: 3 stacked KPIs + Activity bar chart */
+.dash-lower-left {
+  display: grid;
+  grid-template-columns: minmax(215px, 0.95fr) minmax(0, 1.15fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+@media (max-width: 720px) {
+  .dash-lower-left { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 374px) {
+  .dash-wrap { padding-inline: 0.75rem; }
+  .dash-card { padding: 1rem; }
+  .course-card { padding: 0.95rem; }
+  .activity-bars { gap: 4px; }
+  .cal-cell { min-block-size: 28px; font-size: 0.73rem; }
+}
+
+.kpi-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.kpi-tile {
+  flex: 1;
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+}
+
+.kpi-circle {
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 50%;
+  background: var(--accent-grad);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.kpi-label {
+  font-size: 0.77rem;
+  color: var(--ink-muted);
+}
+
+.kpi-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  margin-block-start: 0.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Slim vertical pill Activity bars */
+.activity-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  block-size: 176px;
+  padding-block-start: 1.9rem;
+}
+
+.activity-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  block-size: 100%;
+  justify-content: flex-end;
+}
+
+.activity-track {
+  inline-size: 6px;
+  block-size: 100%;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  display: flex;
+  align-items: flex-end;
+  position: relative;
+}
+
+.activity-fill {
+  inline-size: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  min-block-size: 4px;
+  position: relative;
+  transition: block-size 260ms ease;
+}
+
+.activity-peak-dot {
+  position: absolute;
+  inset-block-start: -5px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  inline-size: 11px;
+  block-size: 11px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  border: 3px solid var(--accent);
+}
+
+.activity-peak-tag {
+  position: absolute;
+  inset-block-start: -26px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 0.1rem 0.42rem;
+  border-radius: 6px;
+  background: var(--bg-surface);
+  border: 1px solid var(--hairline);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.activity-day {
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  min-block-size: 1em;
+}
+
+/* Calm borderless Study Calendar grid */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+  margin-block-start: 0.9rem;
+}
+
+.cal-dow {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding-block-end: 0.35rem;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  min-block-size: 32px;
+  max-block-size: 44px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-primary);
+  font-size: 0.79rem;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 1040px) and (min-width: 520px) {
+  .cal-grid {
+    max-inline-size: 440px;
+    margin-inline: auto;
+  }
+  .cal-cell {
+    aspect-ratio: auto;
+    block-size: 40px;
+  }
+}
+
+.cal-cell.muted {
+  color: var(--ink-muted);
+  opacity: 0.45;
+}
+
+.cal-cell.active-day {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.cal-cell.today {
+  background: var(--accent-grad);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Clean hairline Tasks list (no nested boxes inside white card) */
+.task-list {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.task-list > li {
+  border-block-end: 1px solid var(--hairline);
+}
+
+.task-list > li:last-child {
+  border-block-end: 0;
+}
+
+.task-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.72rem 0.2rem;
+  text-decoration: none;
+  color: inherit;
+  transition: color 120ms ease;
+}
+
+.task-row:hover .task-title {
+  color: var(--accent);
+}
+
+.task-title {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-inline-size: 0;
+  flex: 1;
+}
+
+.task-date {
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}

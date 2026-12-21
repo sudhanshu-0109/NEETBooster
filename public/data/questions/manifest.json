@@ -1,0 +1,56 @@
+{
+  "datasetId": "neetbooster-local-pyq-pack",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-21",
+  "totalQuestions": 6123,
+  "yearRange": [
+    1988,
+    2026
+  ],
+  "sources": [
+    "Arihant 34 Years Chapterwise Topicwise Solved Papers (1988–2021) — Biology, Chemistry, Physics",
+    "NEET (UG) 2023 Chapter & Topicwise Solved Paper + Solutions",
+    "NEET (UG) 2024 Official Question Paper [Code T3] + Answer Key",
+    "NEET (UG) 2025 Official Question Paper [Code 45] + Answer Key & Solutions",
+    "NEET (UG) 2026 Official Question Paper [Code 11] + Answer Key & Solutions"
+  ],
+  "notes": "Only questions with 4 extracted options and a verified answer key were included. Base difficulty values are transparent heuristic estimates (method: 'estimated'), never falsely marked as officially verified. Diagram-dependent questions lacking inline images were omitted rather than shipped incomplete.",
+  "packs": [
+    {
+      "id": "core-physics-pyq",
+      "subject": "Physics",
+      "file": "/data/questions/physics.json",
+      "count": 1308,
+      "currentSyllabusCount": 1308,
+      "sizeBytes": 1710264,
+      "sha256": "9956cde509530f84"
+    },
+    {
+      "id": "core-chemistry-pyq",
+      "subject": "Chemistry",
+      "file": "/data/questions/chemistry.json",
+      "count": 1585,
+      "currentSyllabusCount": 1382,
+      "sizeBytes": 1965893,
+      "sha256": "94dac6c7e4bc3f1f"
+    },
+    {
+      "id": "core-botany-pyq",
+      "subject": "Botany",
+      "file": "/data/questions/botany.json",
+      "count": 2141,
+      "currentSyllabusCount": 1874,
+      "sizeBytes": 2640330,
+      "sha256": "fbc344a814a91b53"
+    },
+    {
+      "id": "core-zoology-pyq",
+      "subject": "Zoology",
+      "file": "/data/questions/zoology.json",
+      "count": 1089,
+      "currentSyllabusCount": 1010,
+      "sizeBytes": 1362390,
+      "sha256": "b4567df0abc13dea"
+    }
+  ]
+}

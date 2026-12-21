@@ -1,0 +1,247 @@
+/* Design tokens — inspired by the clean cobalt-blue & crisp cool-white LMS reference */
+/* Follows Modern Web Guidance: color-scheme on :root mapped to <meta name="color-scheme"> */
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+
+  /* Fonts */
+  --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-reading: 'Charter', 'Georgia', 'Cambria', ui-serif, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Raw light & dark pairs */
+  --bg-canvas-l: #f5f7fb;
+  --bg-canvas-d: #0e1320;
+
+  --bg-surface-l: #ffffff;
+  --bg-surface-d: #151c2c;
+
+  --bg-subtle-l: #eef2f8;
+  --bg-subtle-d: #1c2538;
+
+  --bg-hover-l: #e6ecf6;
+  --bg-hover-d: #243047;
+
+  --ink-primary-l: #131926;
+  --ink-primary-d: #edf2fb;
+
+  --ink-secondary-l: #4f5b70;
+  --ink-secondary-d: #a3b0c4;
+
+  --ink-muted-l: #7f8ca1;
+  --ink-muted-d: #7c89a0;
+
+  --hairline-l: #e4e9f2;
+  --hairline-d: rgba(226, 234, 248, 0.10);
+
+  --border-control-l: #c8d2e3;
+  --border-control-d: rgba(226, 234, 248, 0.24);
+
+  /* Reference cobalt-royal blue primary */
+  --accent-l: #2046c7;
+  --accent-d: #6e95ff;
+  --accent-strong-l: #1938a3;
+  --accent-strong-d: #8fadff;
+  --accent-soft-l: rgba(32, 70, 199, 0.09);
+  --accent-soft-d: rgba(110, 149, 255, 0.16);
+  --accent-ink-l: #ffffff;
+  --accent-ink-d: #0c1428;
+
+  --accent-grad-l: linear-gradient(90deg, #1d42b8 0%, #315fe6 100%);
+  --accent-grad-d: linear-gradient(90deg, #2b54d4 0%, #4a76f5 100%);
+
+  /* Subject accents echoing the 3 reference course tiles (blue-slate, crimson-red, deep teal-navy) */
+  --phy-l: #2046c7;
+  --phy-d: #7ea0ff;
+  --phy-soft-l: rgba(32, 70, 199, 0.10);
+  --phy-soft-d: rgba(126, 160, 255, 0.15);
+
+  --chem-l: #cf4b3f;
+  --chem-d: #f08a7f;
+  --chem-soft-l: rgba(207, 75, 63, 0.10);
+  --chem-soft-d: rgba(240, 138, 127, 0.15);
+
+  --bot-l: #1d6b6d;
+  --bot-d: #67c4c6;
+  --bot-soft-l: rgba(29, 107, 109, 0.10);
+  --bot-soft-d: rgba(103, 196, 198, 0.15);
+
+  --zoo-l: #3f4b8c;
+  --zoo-d: #9aa7f0;
+  --zoo-soft-l: rgba(63, 75, 140, 0.10);
+  --zoo-soft-d: rgba(154, 167, 240, 0.15);
+
+  /* Semantic status colors (always paired with icon or text) */
+  --ok-l: #1e7a56;
+  --ok-d: #6fd1a8;
+  --ok-soft-l: rgba(30, 122, 86, 0.10);
+  --ok-soft-d: rgba(111, 209, 168, 0.15);
+
+  --warn-l: #a0661e;
+  --warn-d: #ebbc78;
+  --warn-soft-l: rgba(160, 102, 30, 0.11);
+  --warn-soft-d: rgba(235, 188, 120, 0.15);
+
+  --bad-l: #cf4141;
+  --bad-d: #f08888;
+  --bad-soft-l: rgba(207, 65, 65, 0.10);
+  --bad-soft-d: rgba(240, 136, 136, 0.15);
+
+  --review-l: #4c52a8;
+  --review-d: #a6acf5;
+  --review-soft-l: rgba(76, 82, 168, 0.10);
+  --review-soft-d: rgba(166, 172, 245, 0.15);
+
+  /* Active resolved tokens */
+  --bg-canvas: var(--bg-canvas-l);
+  --bg-surface: var(--bg-surface-l);
+  --bg-subtle: var(--bg-subtle-l);
+  --bg-hover: var(--bg-hover-l);
+  --ink-primary: var(--ink-primary-l);
+  --ink-secondary: var(--ink-secondary-l);
+  --ink-muted: var(--ink-muted-l);
+  --hairline: var(--hairline-l);
+  --border-control: var(--border-control-l);
+  --accent: var(--accent-l);
+  --accent-strong: var(--accent-strong-l);
+  --accent-soft: var(--accent-soft-l);
+  --accent-ink: var(--accent-ink-l);
+  --accent-grad: var(--accent-grad-l);
+
+  --phy: var(--phy-l);
+  --phy-soft: var(--phy-soft-l);
+  --chem: var(--chem-l);
+  --chem-soft: var(--chem-soft-l);
+  --bot: var(--bot-l);
+  --bot-soft: var(--bot-soft-l);
+  --zoo: var(--zoo-l);
+  --zoo-soft: var(--zoo-soft-l);
+
+  --ok: var(--ok-l);
+  --ok-soft: var(--ok-soft-l);
+  --warn: var(--warn-l);
+  --warn-soft: var(--warn-soft-l);
+  --bad: var(--bad-l);
+  --bad-soft: var(--bad-soft-l);
+  --review: var(--review-l);
+  --review-soft: var(--review-soft-l);
+
+  --shadow-soft: 0 1px 2px rgba(17, 29, 58, 0.03), 0 8px 24px -16px rgba(17, 29, 58, 0.10);
+
+  /* Spacing & radii */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  --sidebar-w: 236px;
+  --topbar-h: 66px;
+  --content-max: 1160px;
+
+  @media (prefers-color-scheme: dark) {
+    --bg-canvas: var(--bg-canvas-d);
+    --bg-surface: var(--bg-surface-d);
+    --bg-subtle: var(--bg-subtle-d);
+    --bg-hover: var(--bg-hover-d);
+    --ink-primary: var(--ink-primary-d);
+    --ink-secondary: var(--ink-secondary-d);
+    --ink-muted: var(--ink-muted-d);
+    --hairline: var(--hairline-d);
+    --border-control: var(--border-control-d);
+    --accent: var(--accent-d);
+    --accent-strong: var(--accent-strong-d);
+    --accent-soft: var(--accent-soft-d);
+    --accent-ink: var(--accent-ink-d);
+    --accent-grad: var(--accent-grad-d);
+
+    --phy: var(--phy-d);
+    --phy-soft: var(--phy-soft-d);
+    --chem: var(--chem-d);
+    --chem-soft: var(--chem-soft-d);
+    --bot: var(--bot-d);
+    --bot-soft: var(--bot-soft-d);
+    --zoo: var(--zoo-d);
+    --zoo-soft: var(--zoo-soft-d);
+
+    --ok: var(--ok-d);
+    --ok-soft: var(--ok-soft-d);
+    --warn: var(--warn-d);
+    --warn-soft: var(--warn-soft-d);
+    --bad: var(--bad-d);
+    --bad-soft: var(--bad-soft-d);
+    --review: var(--review-d);
+    --review-soft: var(--review-soft-d);
+  }
+
+  @supports (color: light-dark(white, black)) {
+    --bg-canvas: light-dark(var(--bg-canvas-l), var(--bg-canvas-d));
+    --bg-surface: light-dark(var(--bg-surface-l), var(--bg-surface-d));
+    --bg-subtle: light-dark(var(--bg-subtle-l), var(--bg-subtle-d));
+    --bg-hover: light-dark(var(--bg-hover-l), var(--bg-hover-d));
+    --ink-primary: light-dark(var(--ink-primary-l), var(--ink-primary-d));
+    --ink-secondary: light-dark(var(--ink-secondary-l), var(--ink-secondary-d));
+    --ink-muted: light-dark(var(--ink-muted-l), var(--ink-muted-d));
+    --hairline: light-dark(var(--hairline-l), var(--hairline-d));
+    --border-control: light-dark(var(--border-control-l), var(--border-control-d));
+    --accent: light-dark(var(--accent-l), var(--accent-d));
+    --accent-strong: light-dark(var(--accent-strong-l), var(--accent-strong-d));
+    --accent-soft: light-dark(var(--accent-soft-l), var(--accent-soft-d));
+    --accent-ink: light-dark(var(--accent-ink-l), var(--accent-ink-d));
+
+    --phy: light-dark(var(--phy-l), var(--phy-d));
+    --phy-soft: light-dark(var(--phy-soft-l), var(--phy-soft-d));
+    --chem: light-dark(var(--chem-l), var(--chem-d));
+    --chem-soft: light-dark(var(--chem-soft-l), var(--chem-soft-d));
+    --bot: light-dark(var(--bot-l), var(--bot-d));
+    --bot-soft: light-dark(var(--bot-soft-l), var(--bot-soft-d));
+    --zoo: light-dark(var(--zoo-l), var(--zoo-d));
+    --zoo-soft: light-dark(var(--zoo-soft-l), var(--zoo-soft-d));
+
+    --ok: light-dark(var(--ok-l), var(--ok-d));
+    --ok-soft: light-dark(var(--ok-soft-l), var(--ok-soft-d));
+    --warn: light-dark(var(--warn-l), var(--warn-d));
+    --warn-soft: light-dark(var(--warn-soft-l), var(--warn-soft-d));
+    --bad: light-dark(var(--bad-l), var(--bad-d));
+    --bad-soft: light-dark(var(--bad-soft-l), var(--bad-soft-d));
+    --review: light-dark(var(--review-l), var(--review-d));
+    --review-soft: light-dark(var(--review-soft-l), var(--review-soft-d));
+  }
+
+  /* Ensure gradient token switches properly under explicit meta override */
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    --accent-grad: var(--accent-grad-d);
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    --accent-grad: var(--accent-grad-l);
+  }
+
+  accent-color: var(--accent);
+  scrollbar-color: var(--border-control) transparent;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --hairline: ButtonText;
+    --border-control: ButtonText;
+    --accent: Highlight;
+    --accent-ink: HighlightText;
+    --accent-grad: Highlight;
+  }
+}
