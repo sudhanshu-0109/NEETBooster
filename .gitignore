@@ -1,0 +1,20 @@
+# Dependencies (always installed cleanly on build server)
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+
+# Local environment & editor files
+.env
+.env.*
+*.local
+.vite/
+.vscode/
+.idea/
+
+# Logs & OS junk
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
