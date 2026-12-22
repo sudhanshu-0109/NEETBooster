@@ -114,6 +114,8 @@ describe('Core pages render real local data cleanly', () => {
         </Routes>
       </MemoryRouter>,
     );
+    expect(screen.getByRole('button', { name: /Botany Diagram/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Zoology Diagram/i })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText(/Only 2 unique questions match/i)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Start Test \(2 Qs\)/i })).toBeInTheDocument();
   });

@@ -52,7 +52,7 @@ export function TestBuilder() {
   } = useAppStore();
 
   const [name, setName] = useState('Custom NEET Practice');
-  const [selectedSubjects, setSelectedSubjects] = useState(['Physics', 'Chemistry', 'Botany', 'Zoology']);
+  const [selectedSubjects, setSelectedSubjects] = useState(ALL_SECTIONS);
   const [selectedChapters, setSelectedChapters] = useState([]);
   const [questionCount, setQuestionCount] = useState(30);
   const [sourceType, setSourceType] = useState('All');
@@ -105,7 +105,7 @@ export function TestBuilder() {
       setDurationMin(30);
     } else if (preset === 'full-mock') {
       setName('Full NEET UG Mock Preset');
-      setSelectedSubjects(['Physics', 'Chemistry', 'Botany', 'Zoology']);
+      setSelectedSubjects(ALL_SECTIONS);
       setSelectedChapters([]);
       setDifficultyMode('Mixed');
       setQuestionCount(180);
@@ -316,7 +316,7 @@ export function TestBuilder() {
             className="btn btn-soft"
             onClick={() => {
               setName('Full NEET Mock (180 Qs)');
-              setSelectedSubjects(SUBJECTS);
+              setSelectedSubjects(ALL_SECTIONS);
               setSelectedChapters([]);
               setQuestionCount(180);
               setDurationMin(180);
@@ -359,7 +359,7 @@ export function TestBuilder() {
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
-                onClick={() => setSelectedSubjects(SUBJECTS)}
+                onClick={() => setSelectedSubjects(ALL_SECTIONS)}
               >
                 Select all
               </button>
