@@ -1,8 +1,8 @@
 {
   "datasetId": "neetbooster-local-pyq-pack",
-  "version": "1.0.0",
-  "generatedAt": "2026-12-21",
-  "totalQuestions": 6123,
+  "version": "2.0.0",
+  "generatedAt": "2026-12-22",
+  "totalQuestions": 16462,
   "yearRange": [
     1988,
     2026
@@ -12,45 +12,51 @@
     "NEET (UG) 2023 Chapter & Topicwise Solved Paper + Solutions",
     "NEET (UG) 2024 Official Question Paper [Code T3] + Answer Key",
     "NEET (UG) 2025 Official Question Paper [Code 45] + Answer Key & Solutions",
-    "NEET (UG) 2026 Official Question Paper [Code 11] + Answer Key & Solutions"
+    "NEET (UG) 2026 Official Question Paper [Code 11] + Answer Key & Solutions",
+    "DC Pandey Objective Physics for NEET Volume 1 (Arihant)",
+    "DC Pandey Objective Physics for NEET Volume 2 (Arihant)",
+    "Objective Chemistry for NEET Vol I — Pearson Education (2017)",
+    "Objective Chemistry for NEET Vol II — Pearson Education (2018)",
+    "Objective Biology for NEET Vol I (Dr. Rajiv Vijay, Pearson)",
+    "Objective Biology for NEET Vol II (Dr. Rajiv Vijay, Pearson)"
   ],
-  "notes": "Only questions with 4 extracted options and a verified answer key were included. Base difficulty values are transparent heuristic estimates (method: 'estimated'), never falsely marked as officially verified. Diagram-dependent questions lacking inline images were omitted rather than shipped incomplete.",
+  "notes": "All existing PYQ records and IDs preserved untouched. Expanded with deduplicated, answer-key-matched Reference, NCERT Exemplar, and additional PYQ questions from the 6 books in 'new materials/', capped at 300 questions per active chapter for balanced coverage. Base difficulties are transparent heuristic estimates (method: 'estimated'). Diagram-dependent questions and unreadable stacked-fraction layouts were excluded.",
   "packs": [
     {
       "id": "core-physics-pyq",
       "subject": "Physics",
       "file": "/data/questions/physics.json",
-      "count": 1308,
-      "currentSyllabusCount": 1308,
-      "sizeBytes": 1710264,
-      "sha256": "9956cde509530f84"
+      "count": 3413,
+      "currentSyllabusCount": 3413,
+      "sizeBytes": 4188761,
+      "sha256": "1d0d394dfafbd75d"
     },
     {
       "id": "core-chemistry-pyq",
       "subject": "Chemistry",
       "file": "/data/questions/chemistry.json",
-      "count": 1585,
-      "currentSyllabusCount": 1382,
-      "sizeBytes": 1965893,
-      "sha256": "94dac6c7e4bc3f1f"
+      "count": 4535,
+      "currentSyllabusCount": 4332,
+      "sizeBytes": 5591126,
+      "sha256": "c2d8deee1c0ab745"
     },
     {
       "id": "core-botany-pyq",
       "subject": "Botany",
       "file": "/data/questions/botany.json",
-      "count": 2141,
-      "currentSyllabusCount": 1874,
-      "sizeBytes": 2640330,
-      "sha256": "fbc344a814a91b53"
+      "count": 5433,
+      "currentSyllabusCount": 5166,
+      "sizeBytes": 6366824,
+      "sha256": "a01d9aeaa64da760"
     },
     {
       "id": "core-zoology-pyq",
       "subject": "Zoology",
       "file": "/data/questions/zoology.json",
-      "count": 1089,
-      "currentSyllabusCount": 1010,
-      "sizeBytes": 1362390,
-      "sha256": "b4567df0abc13dea"
+      "count": 3081,
+      "currentSyllabusCount": 3002,
+      "sizeBytes": 3605713,
+      "sha256": "8f075287e0fab726"
     }
   ]
 }

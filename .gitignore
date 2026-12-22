@@ -1,5 +1,6 @@
 # Dependencies (always installed cleanly on build server)
 node_modules/
+new materials/
 
 # Build output
 dist/
