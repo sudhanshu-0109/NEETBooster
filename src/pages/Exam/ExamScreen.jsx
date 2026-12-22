@@ -13,7 +13,8 @@ import {
 import { db } from '../../services/database/db.js';
 import { scoreAttempt } from '../../services/scoringEngine/scoringEngine.js';
 import { useAppStore } from '../../store/useAppStore.js';
-import { MathText } from '../../components/common/MathText.jsx';
+import { MathText, QuestionStem } from '../../components/common/MathText.jsx';
+import { DiagramFigure } from '../../components/common/DiagramFigure.jsx';
 import { ConfirmDialog } from '../../components/common/ConfirmDialog.jsx';
 import { formatClock, OPTION_LETTERS, subjectPillClass } from '../../utils/format.js';
 import './ExamScreen.css';
@@ -312,16 +313,16 @@ export function ExamScreen() {
             )}
           </div>
 
-          <h1 style={{ fontSize: 'clamp(1.06rem, 0.98rem + 0.35vw, 1.2rem)', fontWeight: 500, lineHeight: 1.65 }}>
-            <span className="tnum" style={{ color: 'var(--ink-muted)', marginInlineEnd: '0.5rem' }}>
-              {currentIndex + 1}.
-            </span>
-            <MathText text={currentQ.text} />
-          </h1>
+          <div className="exam-question-head">
+            <h1 className="exam-qnum tnum">Question {currentIndex + 1}</h1>
+            <QuestionStem text={currentQ.text} className="exam-stem" />
+          </div>
 
-          {currentQ.image && (
-            <img src={currentQ.image} alt="Question diagram" style={{ maxInlineSize: '100%', borderRadius: 'var(--radius-md)' }} />
-          )}
+          <DiagramFigure
+            image={currentQ.image}
+            images={currentQ.images}
+            alt={`${currentQ.subject} — ${currentQ.chapter} diagram`}
+          />
 
           <div role="radiogroup" aria-label="Answer options" className="exam-options">
             {currentQ.options.map((opt, idx) => {

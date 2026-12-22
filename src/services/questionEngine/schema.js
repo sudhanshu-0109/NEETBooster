@@ -11,11 +11,13 @@ export const QuestionSchema = z.object({
   subject: z.enum(['Physics', 'Chemistry', 'Botany', 'Zoology']),
   subjects: z.array(z.enum(['Physics', 'Chemistry', 'Botany', 'Zoology'])).min(1).optional(),
   section: z.string().nullable().optional(),
+  diagramSection: z.enum(['Botany Diagram', 'Zoology Diagram']).nullable().optional(),
   chapter: z.string().min(1),
   topic: z.string().min(1).optional(),
   question: z.object({
     text: z.string().min(5),
     image: z.string().nullable().optional(),
+    images: z.array(z.string()).optional(),
     options: z.array(z.string().min(1)).length(4),
   }),
   answer: z.object({
@@ -142,6 +144,7 @@ export function normalizeIncomingQuestion(raw, fallbackSource = 'Imported Datase
     question: {
       text: stem,
       image: raw.image ? String(raw.image).trim() : null,
+      ...(Array.isArray(raw.images) && raw.images.length ? { images: raw.images.map((x) => String(x).trim()).filter(Boolean) } : {}),
       options,
     },
     answer: {

@@ -10,7 +10,8 @@ import {
 import { db } from '../../services/database/db.js';
 import { scoreAttempt } from '../../services/scoringEngine/scoringEngine.js';
 import { useAppStore } from '../../store/useAppStore.js';
-import { MathText } from '../../components/common/MathText.jsx';
+import { MathText, QuestionStem } from '../../components/common/MathText.jsx';
+import { DiagramFigure } from '../../components/common/DiagramFigure.jsx';
 import { StatusPill } from '../../components/common/StatusPill.jsx';
 import { formatDuration, formatShortDate, OPTION_LETTERS, subjectPillClass } from '../../utils/format.js';
 
@@ -288,8 +289,14 @@ export function ResultPage() {
                   </div>
 
                   <div className="question-stem">
-                    <MathText text={snap.text} />
+                    <QuestionStem text={snap.text} />
                   </div>
+
+                  <DiagramFigure
+                    image={snap.image}
+                    images={snap.images}
+                    alt={`${snap.subject} — ${snap.chapter} diagram`}
+                  />
 
                   <ol style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: '0.45rem 1rem' }}>
                     {snap.options.map((opt, oi) => {

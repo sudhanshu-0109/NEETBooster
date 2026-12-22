@@ -28,8 +28,10 @@ export function subjectPillClass(subject) {
   switch (subject) {
     case 'Physics': return 'pill-phy';
     case 'Chemistry': return 'pill-chem';
-    case 'Botany': return 'pill-bot';
-    case 'Zoology': return 'pill-zoo';
+    case 'Botany':
+    case 'Botany Diagram': return 'pill-bot';
+    case 'Zoology':
+    case 'Zoology Diagram': return 'pill-zoo';
     default: return '';
   }
 }
@@ -38,8 +40,10 @@ export function subjectColorVar(subject) {
   switch (subject) {
     case 'Physics': return 'var(--phy)';
     case 'Chemistry': return 'var(--chem)';
-    case 'Botany': return 'var(--bot)';
-    case 'Zoology': return 'var(--zoo)';
+    case 'Botany':
+    case 'Botany Diagram': return 'var(--bot)';
+    case 'Zoology':
+    case 'Zoology Diagram': return 'var(--zoo)';
     default: return 'var(--accent)';
   }
 }

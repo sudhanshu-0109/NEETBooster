@@ -1,4 +1,5 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Bookmark,
   ChevronLeft,
@@ -10,10 +11,12 @@ import {
   Upload,
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.js';
-import { MathText } from '../../components/common/MathText.jsx';
+import { MathText, QuestionStem } from '../../components/common/MathText.jsx';
+import { DiagramFigure } from '../../components/common/DiagramFigure.jsx';
 import { StatusPill } from '../../components/common/StatusPill.jsx';
 import { classifyPersonalDifficulty } from '../../services/adaptiveEngine/adaptiveEngine.js';
 import { parseAndImportFile } from '../../services/syncEngine/syncEngine.js';
+import { questionMatchesSubjects } from '../../services/testEngine/testEngine.js';
 import { OPTION_LETTERS, subjectPillClass } from '../../utils/format.js';
 
 const PAGE_SIZE = 20;
@@ -31,6 +34,7 @@ export function QuestionBank() {
     showToast,
   } = useAppStore();
 
+  const [searchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [subject, setSubject] = useState('All');
   const [chapter, setChapter] = useState('All');
@@ -43,13 +47,23 @@ export function QuestionBank() {
   const [importing, setImporting] = useState(false);
   const fileRef = useRef(null);
 
+  useEffect(() => {
+    const subjParam = searchParams.get('subject');
+    const chParam = searchParams.get('chapter');
+    if (subjParam && ['All', 'Physics', 'Chemistry', 'Botany', 'Zoology', 'Botany Diagram', 'Zoology Diagram'].includes(subjParam)) {
+      setSubject(subjParam);
+      setChapter(chParam || 'All');
+      setPage(1);
+    } else if (chParam) {
+      setChapter(chParam);
+      setPage(1);
+    }
+  }, [searchParams]);
+
   const chapterOptions = useMemo(() => {
     const s = new Set();
     for (const q of questions) {
-      if (subject !== 'All') {
-        const subs = Array.isArray(q.subjects) ? q.subjects : [q.subject];
-        if (!subs.includes(subject)) continue;
-      }
+      if (subject !== 'All' && !questionMatchesSubjects(q, [subject])) continue;
       if (syllabusOnly && q.status?.inCurrentSyllabus === false) continue;
       s.add(q.chapter);
     }
@@ -67,10 +81,7 @@ export function QuestionBank() {
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
     return questions.filter((q) => {
-      if (subject !== 'All') {
-        const subs = Array.isArray(q.subjects) ? q.subjects : [q.subject];
-        if (!subs.includes(subject)) return false;
-      }
+      if (subject !== 'All' && !questionMatchesSubjects(q, [subject])) return false;
       if (chapter !== 'All' && q.chapter !== chapter) return false;
       if (yearFilter !== 'All' && String(q.source?.year || '') !== yearFilter) return false;
       if (diffFilter !== 'All' && (q.difficulty?.base || 'Unknown') !== diffFilter) return false;
@@ -187,6 +198,8 @@ export function QuestionBank() {
                 <option value="Chemistry">Chemistry</option>
                 <option value="Botany">Botany</option>
                 <option value="Zoology">Zoology</option>
+                <option value="Botany Diagram">Botany Diagram</option>
+                <option value="Zoology Diagram">Zoology Diagram</option>
               </select>
             </div>
 
@@ -288,6 +301,7 @@ export function QuestionBank() {
                       {q.source?.year && <span className="tnum">· {q.source.exam} {q.source.year}</span>}
                       <span>· {q.difficulty?.base || 'Unknown'} ({diffMethodLabel})</span>
                       {q.status?.inCurrentSyllabus === false && <span>· Archived</span>}
+                      {q.status?.needsReview === true && <span className="pill pill-warn">Needs review</span>}
                       {personal.attempts > 0 && <StatusPill status={personal.label} />}
                     </div>
 
@@ -314,8 +328,14 @@ export function QuestionBank() {
                   </div>
 
                   <div className="question-stem">
-                    <MathText text={q.question?.text} />
+                    <QuestionStem text={q.question?.text} />
                   </div>
+
+                  <DiagramFigure
+                    image={q.question?.image}
+                    images={q.question?.images}
+                    alt={`${q.subject} — ${q.chapter} diagram`}
+                  />
 
                   <ol
                     style={{

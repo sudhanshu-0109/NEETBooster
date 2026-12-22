@@ -11,8 +11,10 @@ import {
 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.js';
 import {
+  DIAGRAM_SECTIONS,
   filterQuestionPool,
   generateTestQuestions,
+  isDiagramSection,
   questionMatchesSubjects,
   summarizePool,
 } from '../../services/testEngine/testEngine.js';
@@ -21,6 +23,7 @@ import { subjectPillClass } from '../../utils/format.js';
 import './TestBuilder.css';
 
 const SUBJECTS = ['Physics', 'Chemistry', 'Botany', 'Zoology'];
+const ALL_SECTIONS = [...SUBJECTS, ...DIAGRAM_SECTIONS];
 const QUICK_COUNTS = [10, 15, 20, 30, 45, 60, 90, 120, 180];
 
 function chapterKey(subject, chapter) {
@@ -109,12 +112,19 @@ export function TestBuilder() {
       setDurationMin(180);
       setGroupBySubject(true);
     }
-    if (subjectParam && SUBJECTS.includes(subjectParam)) {
+    if (subjectParam && ALL_SECTIONS.includes(subjectParam)) {
       setSelectedSubjects([subjectParam]);
       setActiveChapterTab(subjectParam);
+      if (isDiagramSection(subjectParam) && !chapterParam && !preset) {
+        setName(`${subjectParam} Practice`);
+        setSelectedChapters([]);
+        setDifficultyMode('Mixed');
+        setQuestionCount(20);
+        setDurationMin(25);
+      }
     }
     if (chapterParam) {
-      const key = subjectParam && SUBJECTS.includes(subjectParam) ? chapterKey(subjectParam, chapterParam) : chapterParam;
+      const key = subjectParam && ALL_SECTIONS.includes(subjectParam) ? chapterKey(subjectParam, chapterParam) : chapterParam;
       setSelectedChapters([key]);
       setName(`${chapterParam} Focused Practice`);
       setQuestionCount(20);
@@ -122,13 +132,14 @@ export function TestBuilder() {
     }
   }, [searchParams]);
 
-  // Separate chapters strictly into 4 subject tabs
+  // Separate chapters strictly by selected section tab
   const chaptersBySubject = useMemo(() => {
     const needle = chapterSearch.trim().toLowerCase();
     const groups = [];
 
-    for (const subj of SUBJECTS) {
+    for (const subj of ALL_SECTIONS) {
       if (!selectedSubjects.includes(subj)) continue;
+      const baseSubj = subj === 'Botany Diagram' ? 'Botany' : subj === 'Zoology Diagram' ? 'Zoology' : subj;
       const countMap = {};
       for (const q of questions) {
         if (!questionMatchesSubjects(q, [subj])) continue;
@@ -139,8 +150,8 @@ export function TestBuilder() {
       const items = Object.entries(countMap)
         .filter(([ch]) => !needle || ch.toLowerCase().includes(needle))
         .map(([chapter, count]) => {
-          const meta = chapters.find((c) => c.subjectId === subj && c.name === chapter);
-          const stat = analytics.chapterStatsMap[`${subj}::${chapter}`];
+          const meta = chapters.find((c) => c.subjectId === baseSubj && c.name === chapter);
+          const stat = analytics.chapterStatsMap[`${baseSubj}::${chapter}`];
           return {
             key: chapterKey(subj, chapter),
             chapter,
@@ -354,7 +365,7 @@ export function TestBuilder() {
               </button>
             </div>
             <div className="tb-subject-grid">
-              {SUBJECTS.map((subj) => {
+              {ALL_SECTIONS.map((subj) => {
                 const active = selectedSubjects.includes(subj);
                 const count = questions.filter(
                   (q) => questionMatchesSubjects(q, [subj]) && (!currentSyllabusOnly || q.status?.inCurrentSyllabus !== false),

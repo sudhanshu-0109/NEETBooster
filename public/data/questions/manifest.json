@@ -1,8 +1,8 @@
 {
   "datasetId": "neetbooster-local-pyq-pack",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "generatedAt": "2026-12-22",
-  "totalQuestions": 16462,
+  "totalQuestions": 16724,
   "yearRange": [
     1988,
     2026
@@ -18,9 +18,10 @@
     "Objective Chemistry for NEET Vol I — Pearson Education (2017)",
     "Objective Chemistry for NEET Vol II — Pearson Education (2018)",
     "Objective Biology for NEET Vol I (Dr. Rajiv Vijay, Pearson)",
-    "Objective Biology for NEET Vol II (Dr. Rajiv Vijay, Pearson)"
+    "Objective Biology for NEET Vol II (Dr. Rajiv Vijay, Pearson)",
+    "Chapter-wise Biology Diagram-Based MCQ Worksheets (21 PDFs — Botany & Zoology)"
   ],
-  "notes": "All existing PYQ records and IDs preserved untouched. Expanded with deduplicated, answer-key-matched Reference, NCERT Exemplar, and additional PYQ questions from the 6 books in 'new materials/', capped at 300 questions per active chapter for balanced coverage. Base difficulties are transparent heuristic estimates (method: 'estimated'). Diagram-dependent questions and unreadable stacked-fraction layouts were excluded.",
+  "notes": "All existing PYQ records and IDs preserved untouched. Expanded with deduplicated, answer-key-matched Reference, NCERT Exemplar, and additional PYQ questions from the 6 books in 'new materials/', capped at 300 questions per active chapter for balanced coverage. Base difficulties are transparent heuristic estimates (method: 'estimated'). Diagram-dependent questions and unreadable stacked-fraction layouts were excluded. v2.1.0 integrity audit: unmerged/repaired source-verified PYQs, restored Pearson Biology Match-the-Following options, formatted Match-the-Following columns as tab-delimited structured tables, decoded PUA/vector glyphs, cleaned leaked headers/trailers/year tags, and flagged diagram-dependent or ambiguous items with needsReview: true. v2.2.0: integrated 143 Botany Diagram & 119 Zoology Diagram MCQs (plus 0 matched existing IDs) with cropped local WebP diagrams in /data/diagrams/.",
   "packs": [
     {
       "id": "core-physics-pyq",
@@ -28,8 +29,8 @@
       "file": "/data/questions/physics.json",
       "count": 3413,
       "currentSyllabusCount": 3413,
-      "sizeBytes": 4188761,
-      "sha256": "1d0d394dfafbd75d"
+      "sizeBytes": 4185772,
+      "sha256": "f4d67d9613ad93fb"
     },
     {
       "id": "core-chemistry-pyq",
@@ -37,26 +38,26 @@
       "file": "/data/questions/chemistry.json",
       "count": 4535,
       "currentSyllabusCount": 4332,
-      "sizeBytes": 5591126,
-      "sha256": "c2d8deee1c0ab745"
+      "sizeBytes": 5585200,
+      "sha256": "4aa62afd9032db09"
     },
     {
       "id": "core-botany-pyq",
       "subject": "Botany",
       "file": "/data/questions/botany.json",
-      "count": 5433,
-      "currentSyllabusCount": 5166,
-      "sizeBytes": 6366824,
-      "sha256": "a01d9aeaa64da760"
+      "count": 5575,
+      "currentSyllabusCount": 5308,
+      "sizeBytes": 6147402,
+      "sha256": "d8d0b80cc67a566e"
     },
     {
       "id": "core-zoology-pyq",
       "subject": "Zoology",
       "file": "/data/questions/zoology.json",
-      "count": 3081,
-      "currentSyllabusCount": 3002,
-      "sizeBytes": 3605713,
-      "sha256": "8f075287e0fab726"
+      "count": 3201,
+      "currentSyllabusCount": 3122,
+      "sizeBytes": 3530476,
+      "sha256": "fe06acc68bea8894"
     }
   ]
 }

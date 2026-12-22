@@ -5,9 +5,10 @@ import {
   classifyPersonalDifficulty,
   computeAdaptiveWeight,
 } from '../../src/services/adaptiveEngine/adaptiveEngine.js';
-import { filterQuestionPool, generateTestQuestions } from '../../src/services/testEngine/testEngine.js';
+import { filterQuestionPool, generateTestQuestions, getQuestionDiagramImages, questionMatchesSubjects } from '../../src/services/testEngine/testEngine.js';
 import { advanceRevision, createRevisionEntry } from '../../src/services/revisionEngine/revisionEngine.js';
 import { normalizeIncomingQuestion, QuestionSchema } from '../../src/services/questionEngine/schema.js';
+import { parseStructuredStem } from '../../src/components/common/MathText.jsx';
 
 const sampleSnapshots = [
   {
@@ -181,6 +182,36 @@ describe('testEngine', () => {
     const t1 = gen.snapshots.find((s) => s.id === 'T1');
     expect(t1.options[t1.correctOptionIndex]).toBe('Yes');
   });
+
+  it('filters Botany Diagram & Zoology Diagram without duplicating records in core Biology', () => {
+    const diagBank = [
+      ...bank,
+      {
+        id: 'DG_BOT_1', subject: 'Botany', subjects: ['Botany'], diagramSection: 'Botany Diagram',
+        chapter: 'Anatomy of Flowering Plants',
+        question: { text: 'Label A and B in stomata', image: '/data/diagrams/ch01/p01_fig1.webp', images: ['/data/diagrams/ch01/p01_fig1.webp'], options: ['A', 'B', 'C', 'D'] },
+        answer: { correctOptionIndex: 1 }, source: { type: 'Practice', year: null },
+        difficulty: { base: 'Medium' }, status: { inCurrentSyllabus: true },
+      },
+      {
+        id: 'DG_ZOO_1', subject: 'Zoology', subjects: ['Zoology'], diagramSection: 'Zoology Diagram',
+        chapter: 'Animal Kingdom',
+        question: { text: 'Identify Pila and Octopus', image: '/data/diagrams/ch02/p01_fig1.webp', options: ['A', 'B', 'C', 'D'] },
+        answer: { correctOptionIndex: 0 }, source: { type: 'Practice', year: null },
+        difficulty: { base: 'Easy' }, status: { inCurrentSyllabus: true },
+      },
+    ];
+    expect(filterQuestionPool(diagBank, { subjects: ['Botany Diagram'], currentSyllabusOnly: true }).map((q) => q.id)).toEqual(['DG_BOT_1']);
+    expect(filterQuestionPool(diagBank, { subjects: ['Zoology Diagram'], currentSyllabusOnly: true }).map((q) => q.id)).toEqual(['DG_ZOO_1']);
+    // Still included inside Botany without duplication when Botany + Botany Diagram are both selected
+    const combined = filterQuestionPool(diagBank, { subjects: ['Botany', 'Botany Diagram'], currentSyllabusOnly: true });
+    expect(combined.filter((q) => q.id === 'DG_BOT_1')).toHaveLength(1);
+    expect(getQuestionDiagramImages(diagBank[2])).toEqual(['/data/diagrams/ch01/p01_fig1.webp']);
+    expect(questionMatchesSubjects(diagBank[2], ['Botany'])).toBe(true);
+    expect(questionMatchesSubjects(diagBank[3], ['Botany Diagram'])).toBe(false);
+    // Schema accepts optional diagramSection & question.images
+    expect(QuestionSchema.safeParse(diagBank[2]).success).toBe(true);
+  });
 });
 
 describe('revisionEngine & schema validation', () => {
@@ -210,5 +241,46 @@ describe('revisionEngine & schema validation', () => {
 
     const bad = normalizeIncomingQuestion({ subject: 'Physics', question: 'Bad', optionA: 'Only one' });
     expect(QuestionSchema.safeParse(bad).success).toBe(false);
+  });
+});
+
+describe('parseStructuredStem (Match, A/R, Statements, Plain)', () => {
+  it('parses tab-delimited Match the Following tables cleanly', () => {
+    const stem =
+      'Match List-I with List-II:\n\n' +
+      'List-I\tList-II\n' +
+      '(A) Thylakoids\t(I) Flat membranous sacs\n' +
+      '(B) Cristae\t(II) Infoldings in mitochondria\n' +
+      '(C) Cisternae\t(III) Disc-shaped sacs\n' +
+      '(D) Chromatin\t(IV) Condensed DNA\n\n' +
+      'Choose the correct answer from the options given below:';
+    const res = parseStructuredStem(stem);
+    expect(res.kind).toBe('match');
+    expect(res.col1Header).toBe('List-I');
+    expect(res.col2Header).toBe('List-II');
+    expect(res.rows).toHaveLength(4);
+    expect(res.footer).toContain('Choose the correct answer');
+  });
+
+  it('parses Assertion-Reason and Statement I/II pairs cleanly', () => {
+    const ar = parseStructuredStem(
+      'Given below are two statements:\nAssertion (A): Tapetum cells are multinucleate. Reason (R): It nourishes pollen grains. In the light of the above statements, choose the correct option:',
+    );
+    expect(ar.kind).toBe('labeled');
+    expect(ar.items[0].label).toContain('Assertion');
+    expect(ar.items[1].label).toContain('Reason');
+    expect(ar.closing).toContain('In the light of');
+
+    const st = parseStructuredStem(
+      'Given below are two statements:\nStatement I: First sentence. Statement II: Second sentence.',
+    );
+    expect(st.kind).toBe('labeled');
+    expect(st.items[0].label).toBe('Statement I:');
+    expect(st.items[1].label).toBe('Statement II:');
+  });
+
+  it('keeps normal single-paragraph MCQs on plain fast-path', () => {
+    const plain = parseStructuredStem('Which of the following is an in situ conservation method?');
+    expect(plain.kind).toBe('plain');
   });
 });

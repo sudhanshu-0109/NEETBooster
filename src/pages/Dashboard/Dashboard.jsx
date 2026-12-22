@@ -8,6 +8,8 @@ import {
   Clock,
   Dna,
   FlaskConical,
+  Image as ImageIcon,
+  Microscope,
   Play,
   TrendingUp,
   Zap,
@@ -22,6 +24,7 @@ import {
   YAxis,
 } from 'recharts';
 import { useAppStore } from '../../store/useAppStore.js';
+import { questionMatchesSubjects } from '../../services/testEngine/testEngine.js';
 import { formatShortDate, todayIso } from '../../utils/format.js';
 import './Dashboard.css';
 
@@ -75,6 +78,25 @@ export function Dashboard() {
       },
     ];
   }, [analytics.subjectStats]);
+
+  const diagramCards = useMemo(() => {
+    const build = (name, thumbClass, icon) => {
+      const matched = questions.filter((q) => questionMatchesSubjects(q, [name]));
+      const chCount = new Set(matched.map((q) => q.chapter)).size;
+      return {
+        title: name,
+        subtitle: `${matched.length.toLocaleString()} diagram MCQs`,
+        foot: chCount > 0 ? `${chCount} chapters` : 'Chapter-wise diagrams',
+        thumbClass,
+        icon,
+        to: `/test-builder?subject=${encodeURIComponent(name)}`,
+      };
+    };
+    return [
+      build('Botany Diagram', 'course-thumb-bot-diag', Microscope),
+      build('Zoology Diagram', 'course-thumb-zoo-diag', ImageIcon),
+    ];
+  }, [questions]);
 
   // 14-day Activity bars (label every other day to stay airy & readable)
   const activityDays = useMemo(() => {
@@ -189,6 +211,26 @@ export function Dashboard() {
         </div>
         <div className="course-row">
           {cards.map(({ title, subtitle, foot, thumbClass, icon: Icon, to }) => (
+            <Link key={title} to={to} className="course-card">
+              <div className="course-card-top">
+                <div className={`course-thumb ${thumbClass}`} aria-hidden="true">
+                  <Icon size={21} strokeWidth={1.9} />
+                </div>
+                <div style={{ minInlineSize: 0 }}>
+                  <div className="course-title">{title}</div>
+                  <div className="course-sub tnum">{subtitle}</div>
+                </div>
+              </div>
+              <div className="course-card-foot">
+                <span>{foot}</span>
+                <ArrowRight size={15} style={{ color: 'var(--ink-secondary)' }} aria-hidden="true" />
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <div className="diagram-shortcuts-row" aria-label="Biology diagram question banks">
+          {diagramCards.map(({ title, subtitle, foot, thumbClass, icon: Icon, to }) => (
             <Link key={title} to={to} className="course-card">
               <div className="course-card-top">
                 <div className={`course-thumb ${thumbClass}`} aria-hidden="true">

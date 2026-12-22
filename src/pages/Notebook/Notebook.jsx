@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Bookmark, Play, Save, Trash2 } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.js';
-import { MathText } from '../../components/common/MathText.jsx';
+import { MathText, QuestionStem } from '../../components/common/MathText.jsx';
+import { DiagramFigure } from '../../components/common/DiagramFigure.jsx';
 import { OPTION_LETTERS, subjectPillClass } from '../../utils/format.js';
 
 export function Notebook() {
@@ -90,7 +91,8 @@ export function Notebook() {
                     Remove
                   </button>
                 </div>
-                <div className="question-stem"><MathText text={q.question?.text} /></div>
+                <div className="question-stem"><QuestionStem text={q.question?.text} /></div>
+                <DiagramFigure image={q.question?.image} images={q.question?.images} alt={`${q.subject} — ${q.chapter} diagram`} />
                 <div style={{ fontSize: '0.86rem', color: 'var(--ok)', fontWeight: 500 }}>
                   Correct: ({OPTION_LETTERS[q.answer?.correctOptionIndex]}) <MathText text={q.question?.options?.[q.answer?.correctOptionIndex]} />
                 </div>
@@ -140,7 +142,8 @@ export function Notebook() {
 
                     {q && (
                       <>
-                        <div className="question-stem"><MathText text={q.question?.text} /></div>
+                        <div className="question-stem"><QuestionStem text={q.question?.text} /></div>
+                <DiagramFigure image={q.question?.image} images={q.question?.images} alt={`${q.subject} — ${q.chapter} diagram`} />
                         <div style={{ fontSize: '0.86rem', color: 'var(--ok)', fontWeight: 500 }}>
                           Correct: ({OPTION_LETTERS[q.answer?.correctOptionIndex]}) <MathText text={q.question?.options?.[q.answer?.correctOptionIndex]} />
                         </div>

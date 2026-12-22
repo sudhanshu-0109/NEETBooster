@@ -7,8 +7,10 @@ import {
   CalendarCheck,
   Database,
   Download,
+  Image as ImageIcon,
   LayoutDashboard,
   Menu,
+  Microscope,
   Moon,
   NotebookPen,
   RefreshCw,
@@ -27,6 +29,8 @@ import { PWAUpdatePrompt } from '../common/PWAUpdatePrompt.jsx';
 const PRIMARY_NAV = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/questions', label: 'Question Bank', icon: Database },
+  { to: '/test-builder?subject=Botany+Diagram', label: 'Botany Diagram', icon: Microscope },
+  { to: '/test-builder?subject=Zoology+Diagram', label: 'Zoology Diagram', icon: ImageIcon },
   { to: '/test-builder', label: 'Custom Test', icon: SlidersHorizontal },
   { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/notebook', label: 'My Notebook', icon: NotebookPen },
@@ -95,10 +99,25 @@ export function AppShell({ children }) {
     return () => mq.removeEventListener('change', handler);
   }, []);
 
+  const isNavActive = (to) => {
+    const [targetPath, targetQuery] = to.split('?');
+    if (targetPath === '/') return location.pathname === '/';
+    if (targetQuery) {
+      const targetSubj = new URLSearchParams(targetQuery).get('subject');
+      const curSubj = new URLSearchParams(location.search).get('subject');
+      return location.pathname === targetPath && curSubj === targetSubj;
+    }
+    if (targetPath === '/test-builder') {
+      const curSubj = new URLSearchParams(location.search).get('subject');
+      return location.pathname.startsWith('/test-builder') && curSubj !== 'Botany Diagram' && curSubj !== 'Zoology Diagram';
+    }
+    return location.pathname.startsWith(targetPath);
+  };
+
   useEffect(() => {
-    const hit = ALL_NAV.find((n) => (n.to === '/' ? location.pathname === '/' : location.pathname.startsWith(n.to)));
+    const hit = ALL_NAV.find((n) => isNavActive(n.to));
     document.title = hit ? `${hit.label} | NEETBooster — By Sudhanshu` : 'NEETBooster — By Sudhanshu';
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
 
   const renderedDark = themeMode === 'dark' || (themeMode === 'system' && osDark);
 
@@ -128,7 +147,7 @@ export function AppShell({ children }) {
                 <NavLink
                   to={to}
                   end={to === '/'}
-                  className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                  className={() => `nav-link${isNavActive(to) ? ' active' : ''}`}
                 >
                   <Icon size={17} strokeWidth={1.9} aria-hidden="true" />
                   <span>{label}</span>
@@ -278,7 +297,7 @@ export function AppShell({ children }) {
                     to={to}
                     end={to === '/'}
                     onClick={closeDrawer}
-                    className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+                    className={() => `nav-link${isNavActive(to) ? ' active' : ''}`}
                   >
                     <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
                     <span>{label}</span>

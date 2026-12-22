@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Eye, RotateCcw, Sparkles } from 'lucide-react';
 import { useAppStore } from '../../store/useAppStore.js';
-import { MathText } from '../../components/common/MathText.jsx';
+import { MathText, QuestionStem } from '../../components/common/MathText.jsx';
+import { DiagramFigure } from '../../components/common/DiagramFigure.jsx';
 import { REVISION_INTERVALS } from '../../services/revisionEngine/revisionEngine.js';
 import { OPTION_LETTERS, subjectPillClass, todayIso } from '../../utils/format.js';
 
@@ -116,7 +117,8 @@ export function Revision() {
                   </button>
                 </div>
 
-                <div className="question-stem"><MathText text={q.question?.text} /></div>
+                <div className="question-stem"><QuestionStem text={q.question?.text} /></div>
+                <DiagramFigure image={q.question?.image} images={q.question?.images} alt={`${q.subject} — ${q.chapter} diagram`} />
 
                 {show && (
                   <div className="tonal-band stack-3">

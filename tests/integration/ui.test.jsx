@@ -159,4 +159,40 @@ describe('Core pages render real local data cleanly', () => {
     expect(useAppStore.getState().prefs.userName).toBe('Rohan');
     expect(useAppStore.getState().prefs.targetLabel).toBe('NEET 2028');
   });
+
+  it('shows Botany Diagram and Zoology Diagram sections with chapter selection and no Class 11/12 screen', () => {
+    useAppStore.setState({
+      questions: [
+        ...mockQuestions,
+        {
+          id: 'DIAG_BOT_1',
+          subject: 'Botany',
+          subjects: ['Botany'],
+          diagramSection: 'Botany Diagram',
+          chapter: 'Anatomy of Flowering Plants',
+          topic: 'Stomata',
+          question: { text: 'Label the bean-shaped guard cell diagram', image: '/data/diagrams/ch01/p01_fig1.webp', options: ['A', 'B', 'C', 'D'] },
+          answer: { correctOptionIndex: 1, explanation: '', explanationMethod: 'answer_key_only' },
+          source: { type: 'Practice', exam: 'NEET Diagram Worksheet', year: null, reference: 'Anatomy Set - 1 Q1' },
+          difficulty: { base: 'Medium', method: 'estimated', confidence: 'low' },
+          status: { verified: false, answerVerified: true, inCurrentSyllabus: true, needsReview: false },
+        },
+      ],
+    });
+    useAppStore.getState().reloadDerived();
+
+    render(
+      <MemoryRouter initialEntries={['/test-builder?subject=Botany+Diagram']}>
+        <Routes>
+          <Route path="/test-builder" element={<TestBuilder />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole('button', { name: /Botany Diagram/i })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: /Zoology Diagram/i })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText('Anatomy of Flowering Plants')).toBeInTheDocument();
+    expect(screen.queryByText(/Class 11/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Class 12/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Start Test \(1 Qs\)/i })).toBeInTheDocument();
+  });
 });

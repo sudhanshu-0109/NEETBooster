@@ -7,10 +7,44 @@
 
 import { computeAdaptiveWeight } from '../adaptiveEngine/adaptiveEngine.js';
 
+export const DIAGRAM_SECTIONS = ['Botany Diagram', 'Zoology Diagram'];
+
+export function isDiagramSection(value) {
+  return value === 'Botany Diagram' || value === 'Zoology Diagram';
+}
+
+export function getQuestionDiagramImages(q) {
+  if (!q) return [];
+  const rawArr = Array.isArray(q.question?.images)
+    ? q.question.images
+    : Array.isArray(q.images)
+      ? q.images
+      : [];
+  const single = q.question?.image ?? q.image ?? null;
+  const out = [];
+  const seen = new Set();
+  for (const s of [...rawArr, ...(single ? [single] : [])]) {
+    if (typeof s === 'string' && s.trim() && !seen.has(s.trim())) {
+      seen.add(s.trim());
+      out.push(s.trim());
+    }
+  }
+  return out;
+}
+
 export function questionMatchesSubjects(q, selectedSubjects) {
   if (!selectedSubjects || selectedSubjects.length === 0) return true;
   const qSubjects = Array.isArray(q.subjects) && q.subjects.length ? q.subjects : [q.subject];
-  return selectedSubjects.some((s) => qSubjects.includes(s));
+  const hasDiagram = getQuestionDiagramImages(q).length > 0;
+  return selectedSubjects.some((s) => {
+    if (s === 'Botany Diagram') {
+      return q.diagramSection === 'Botany Diagram' || (hasDiagram && q.subject === 'Botany');
+    }
+    if (s === 'Zoology Diagram') {
+      return q.diagramSection === 'Zoology Diagram' || (hasDiagram && q.subject === 'Zoology');
+    }
+    return qSubjects.includes(s);
+  });
 }
 
 export function buildAnswerHistoryIndex(allAnswers = []) {
@@ -50,7 +84,7 @@ export function filterQuestionPool(questions = [], config = {}, context = {}) {
       const matchesChapter = chapters.some((entry) => {
         if (entry.includes('::')) {
           const [sub, chName] = entry.split('::');
-          return q.chapter === chName && qSubjects.includes(sub);
+          return q.chapter === chName && questionMatchesSubjects(q, [sub]);
         }
         return q.chapter === entry;
       });
@@ -210,10 +244,12 @@ export function generateTestQuestions(pool = [], config = {}, context = {}, rng 
       version: q.version || 1,
       subject: q.subject,
       section: q.section || null,
+      diagramSection: q.diagramSection || null,
       chapter: q.chapter,
       topic: q.topic || q.chapter,
       text: q.question.text,
       image: q.question.image || null,
+      images: getQuestionDiagramImages(q),
       options,
       correctOptionIndex,
       explanation: q.answer.explanation || '',

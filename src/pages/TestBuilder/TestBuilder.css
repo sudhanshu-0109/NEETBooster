@@ -43,10 +43,10 @@
   border-block-start: 0;
 }
 
-/* Subject selector grid */
+/* Subject selector grid (6 balanced sections: 4 core + 2 diagram banks) */
 .tb-subject-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.55rem;
 }
 
